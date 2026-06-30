@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #07070d;
+  --color-surface: #0f0f18;
+  --color-surface-elevated: #161622;
+  --color-border: #1f1f2e;
+  --color-muted: #8b8ba3;
+  --color-foreground: #f4f4f8;
+  --color-accent: #34d399;
+  --color-accent-secondary: #22d3ee;
+  --font-display: var(--font-syne);
+  --font-body: var(--font-dm-sans);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-secondary bg-clip-text text-transparent;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 60px -12px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-border) 50%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 50%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
